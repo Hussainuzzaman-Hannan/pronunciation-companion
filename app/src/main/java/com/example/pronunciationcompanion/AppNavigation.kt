@@ -1,5 +1,7 @@
 package com.example.pronunciationcompanion
 
+import com.example.pronunciationcompanion.ui.BubblePopGameScreen
+import com.example.pronunciationcompanion.ui.TracingLettersGameScreen
 import android.util.Log
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -163,10 +165,10 @@ fun PronunciationCompanionApp() {
                 WordBuildingGameScreen(navController = navController, words = words)
             }
             composable(Routes.TRACING_LETTERS_GAME_SCREEN) {
-                Text(text = "Tracing Letters Game Screen") // Placeholder
+                TracingLettersGameScreen(navController = navController)
             }
             composable(Routes.BUBBLE_POP_GAME_SCREEN) {
-                Text(text = "Bubble Pop Game Screen") // Placeholder
+                BubblePopGameScreen(navController = navController, words = words)
             }
         }
     }
