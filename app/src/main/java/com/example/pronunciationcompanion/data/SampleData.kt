@@ -3,212 +3,113 @@ package com.example.pronunciationcompanion.data
 import com.example.pronunciationcompanion.model.Word
 
 val sampleWords = listOf(
-    Word(
-        id = 0,
-        word = "strong",
-        cluster = "str",
-        englishPronunciation = "/strɒŋ/",
-        bengaliPronunciation = "স্ট্",
-        explanation = "The 'str' sound is similar to the Bengali 'স্ট্' sound.",
-        exampleSentence = "He is a strong man.",
-        ipa = "/strɒŋ/",
-        definition = "having great physical power and ability.",
-        bengaliMeaning = "শক্তিশালী",
-        syllableBreakdown = "strong"
-    ),
-    Word(
-        id = 1,
-        word = "split",
-        cluster = "spl",
-        englishPronunciation = "/splɪt/",
-        bengaliPronunciation = "স্প্ল্",
-        explanation = "The 'spl' sound is similar to the Bengali 'স্প্ল্' sound.",
-        exampleSentence = "The log was split in two.",
-        ipa = "/splɪt/",
-        definition = "to divide into two or more parts.",
-        bengaliMeaning = "বিভক্ত করা",
-        syllableBreakdown = "split"
-    ),
-    Word(
-        id = 2,
-        word = "train",
-        cluster = "tr",
-        englishPronunciation = "/treɪn/",
-        bengaliPronunciation = "ট্র",
-        explanation = "The 'tr' sound is similar to the Bengali 'ট্র' sound.",
-        exampleSentence = "The train is late.",
-        ipa = "/treɪn/",
-        definition = "a series of railway carriages or wagons moved by a locomotive or by integral motors.",
-        bengaliMeaning = "ট্রেন",
-        syllableBreakdown = "train"
-    ),
-    Word(
-        id = 3,
-        word = "drink",
-        cluster = "dr",
-        englishPronunciation = "/drɪŋk/",
-        bengaliPronunciation = "ড্র্",
-        explanation = "The 'dr' sound is similar to the Bengali 'ড্র্' sound.",
-        exampleSentence = "I need a drink of water.",
-        ipa = "/drɪŋk/",
-        definition = "a liquid that can be swallowed.",
-        bengaliMeaning = "পান করা",
-        syllableBreakdown = "drink"
-    ),
-    Word(
-        id = 4,
-        word = "glove",
-        cluster = "gl",
-        englishPronunciation = "/ɡlʌv/",
-        bengaliPronunciation = "গ্লাভ",
-        explanation = "The 'gl' sound is similar to the Bengali 'গ্লাভ' sound.",
-        exampleSentence = "She wore a warm glove.",
-        ipa = "/ɡlʌv/",
-        definition = "a covering for the hand.",
-        bengaliMeaning = "দস্তানা",
-        syllableBreakdown = "glove"
-    ),
-    Word(
-        id = 5,
-        word = "flame",
-        cluster = "fl",
-        englishPronunciation = "/fleɪm/",
-        bengaliPronunciation = "ফ্লেম",
-        explanation = "The 'fl' sound is similar to the Bengali 'ফ্লেম' sound.",
-        exampleSentence = "The candle had a small flame.",
-        ipa = "/fleɪm/",
-        definition = "a hot glowing body of ignited gas.",
-        bengaliMeaning = "শিখা",
-        syllableBreakdown = "flame"
-    ),
-    Word(
-        id = 6,
-        word = "brick",
-        cluster = "br",
-        englishPronunciation = "/brɪk/",
-        bengaliPronunciation = "ব্রিক",
-        explanation = "The 'br' sound is similar to the Bengali 'ব্রিক' sound.",
-        exampleSentence = "The house is made of brick.",
-        ipa = "/brɪk/",
-        definition = "a block of hard material used in building.",
-        bengaliMeaning = "ইট",
-        syllableBreakdown = "brick"
-    ),
-    Word(
-        id = 7,
-        word = "crane",
-        cluster = "cr",
-        englishPronunciation = "/kreɪn/",
-        bengaliPronunciation = "ক্রেন",
-        explanation = "The 'cr' sound is similar to the Bengali 'ক্রেন' sound.",
-        exampleSentence = "A crane lifted the heavy load.",
-        ipa = "/kreɪn/",
-        definition = "a large machine that moves heavy objects.",
-        bengaliMeaning = "ক্রেন",
-        syllableBreakdown = "crane"
-    ),
-    Word(
-        id = 8,
-        word = "grass",
-        cluster = "gr",
-        englishPronunciation = "/ɡræs/",
-        bengaliPronunciation = "গ্রাস",
-        explanation = "The 'gr' sound is similar to the Bengali 'গ্রাস' sound.",
-        exampleSentence = "The grass is green.",
-        ipa = "/ɡræs/",
-        definition = "common green plant with narrow leaves.",
-        bengaliMeaning = "ঘাস",
-        syllableBreakdown = "grass"
-    ),
-    Word(
-        id = 9,
-        word = "plate",
-        cluster = "pl",
-        englishPronunciation = "/pleɪt/",
-        bengaliPronunciation = "প্লেট",
-        explanation = "The 'pl' sound is similar to the Bengali 'প্লেট' sound.",
-        exampleSentence = "Put the food on the plate.",
-        ipa = "/pleɪt/",
-        definition = "a flat dish.",
-        bengaliMeaning = "প্লেট",
-        syllableBreakdown = "plate"
-    ),
-    Word(
-        id = 10,
-        word = "sleep",
-        cluster = "sl",
-        englishPronunciation = "/sliːp/",
-        bengaliPronunciation = "স্লিপ",
-        explanation = "The 'sl' sound is similar to the Bengali 'স্লিপ' sound.",
-        exampleSentence = "I need to sleep.",
-        ipa = "/sliːp/",
-        definition = "a natural periodic state of rest.",
-        bengaliMeaning = "ঘুমানো",
-        syllableBreakdown = "sleep"
-    ),
-    Word(
-        id = 11,
-        word = "swim",
-        cluster = "sw",
-        englishPronunciation = "/swɪm/",
-        bengaliPronunciation = "সুইম",
-        explanation = "The 'sw' sound is similar to the Bengali 'সুইম' sound.",
-        exampleSentence = "Can you swim?",
-        ipa = "/swɪm/",
-        definition = "propel the body through water.",
-        bengaliMeaning = "সাঁতার কাটা",
-        syllableBreakdown = "swim"
-    ),
-    Word(
-        id = 12,
-        word = "thumb",
-        cluster = "th",
-        englishPronunciation = "/θʌm/",
-        bengaliPronunciation = "থাম্ব",
-        explanation = "The 'th' sound is similar to the Bengali 'থাম্ব' sound.",
-        exampleSentence = "He gave a thumbs up.",
-        ipa = "/θʌm/",
-        definition = "the short, thick first digit of the human hand.",
-        bengaliMeaning = "আঙুল",
-        syllableBreakdown = "thumb"
-    ),
-    Word(
-        id = 13,
-        word = "chair",
-        cluster = "ch",
-        englishPronunciation = "/tʃɛər/",
-        bengaliPronunciation = "চেয়ার",
-        explanation = "The 'ch' sound is similar to the Bengali 'চেয়ার' sound.",
-        exampleSentence = "Sit on the chair.",
-        ipa = "/tʃɛər/",
-        definition = "a separate seat for one person.",
-        bengaliMeaning = "চেয়ার",
-        syllableBreakdown = "chair"
-    ),
-    Word(
-        id = 14,
-        word = "ship",
-        cluster = "sh",
-        englishPronunciation = "/ʃɪp/",
-        bengaliPronunciation = "শিপ",
-        explanation = "The 'sh' sound is similar to the Bengali 'শিপ' sound.",
-        exampleSentence = "The ship sailed away.",
-        ipa = "/ʃɪp/",
-        definition = "a large boat for transporting people or goods.",
-        bengaliMeaning = "জাহাজ",
-        syllableBreakdown = "ship"
-    ),
-    Word(
-        id = 15,
-        word = "sing",
-        cluster = "ng",
-        englishPronunciation = "/sɪŋ/",
-        bengaliPronunciation = "সিং",
-        explanation = "The 'ng' sound is similar to the Bengali 'সিং' sound.",
-        exampleSentence = "She loves to sing.",
-        ipa = "/sɪŋ/",
-        definition = "make musical sounds with the voice.",
-        bengaliMeaning = "গান করা",
-        syllableBreakdown = "sing"
-    )
+    // ── str ──────────────────────────────────────────────────────────────────
+    Word(id = 0,  word = "strong",   cluster = "str", englishPronunciation = "/strɒŋ/",    bengaliPronunciation = "স্ট্রং",    explanation = "The 'str' cluster sounds like 'স্ট্র'.", exampleSentence = "He is a strong man.",          ipa = "/strɒŋ/",    definition = "having great physical power",           bengaliMeaning = "শক্তিশালী",     syllableBreakdown = "strong"),
+    Word(id = 1,  word = "street",   cluster = "str", englishPronunciation = "/striːt/",   bengaliPronunciation = "স্ট্রিট",   explanation = "The 'str' cluster sounds like 'স্ট্র'.", exampleSentence = "Walk down the street.",        ipa = "/striːt/",   definition = "a public road in a city",               bengaliMeaning = "রাস্তা",         syllableBreakdown = "street"),
+    Word(id = 2,  word = "stream",   cluster = "str", englishPronunciation = "/striːm/",   bengaliPronunciation = "স্ট্রিম",   explanation = "The 'str' cluster sounds like 'স্ট্র'.", exampleSentence = "Fish swim in the stream.",     ipa = "/striːm/",   definition = "a small narrow river",                  bengaliMeaning = "ঝরনা / স্রোত",  syllableBreakdown = "stream"),
+    Word(id = 3,  word = "stretch",  cluster = "str", englishPronunciation = "/strɛtʃ/",   bengaliPronunciation = "স্ট্রেচ",   explanation = "The 'str' cluster sounds like 'স্ট্র'.", exampleSentence = "Stretch your arms wide.",      ipa = "/strɛtʃ/",   definition = "to extend one's body or limbs",         bengaliMeaning = "প্রসারিত করা",  syllableBreakdown = "stretch"),
+    Word(id = 4,  word = "string",   cluster = "str", englishPronunciation = "/strɪŋ/",    bengaliPronunciation = "স্ট্রিং",   explanation = "The 'str' cluster sounds like 'স্ট্র'.", exampleSentence = "Tie it with a string.",        ipa = "/strɪŋ/",    definition = "a thin cord or thread",                 bengaliMeaning = "সুতো",          syllableBreakdown = "string"),
+
+    // ── spl ──────────────────────────────────────────────────────────────────
+    Word(id = 5,  word = "split",    cluster = "spl", englishPronunciation = "/splɪt/",    bengaliPronunciation = "স্প্লিট",   explanation = "The 'spl' cluster sounds like 'স্প্ল্'.", exampleSentence = "Split the apple in half.",     ipa = "/splɪt/",    definition = "to divide into parts",                  bengaliMeaning = "ভাগ করা",       syllableBreakdown = "split"),
+    Word(id = 6,  word = "splash",   cluster = "spl", englishPronunciation = "/splæʃ/",    bengaliPronunciation = "স্প্ল্যাশ", explanation = "The 'spl' cluster sounds like 'স্প্ল্'.", exampleSentence = "Don't splash water on me.",    ipa = "/splæʃ/",    definition = "to scatter liquid noisily",             bengaliMeaning = "ছিটকানো",       syllableBreakdown = "splash"),
+    Word(id = 7,  word = "splendid", cluster = "spl", englishPronunciation = "/ˈsplɛndɪd/", bengaliPronunciation = "স্প্লেন্ডিড", explanation = "The 'spl' cluster sounds like 'স্প্ল্'.", exampleSentence = "What a splendid view!",       ipa = "/ˈsplɛndɪd/", definition = "magnificent; very impressive",          bengaliMeaning = "অসাধারণ",       syllableBreakdown = "splen-did"),
+    Word(id = 8,  word = "splice",   cluster = "spl", englishPronunciation = "/splaɪs/",   bengaliPronunciation = "স্প্লাইস",  explanation = "The 'spl' cluster sounds like 'স্প্ল্'.", exampleSentence = "Splice the two ropes together.", ipa = "/splaɪs/",   definition = "to join by interweaving strands",       bengaliMeaning = "জোড়া লাগানো",  syllableBreakdown = "splice"),
+
+    // ── tr ───────────────────────────────────────────────────────────────────
+    Word(id = 9,  word = "train",    cluster = "tr",  englishPronunciation = "/treɪn/",    bengaliPronunciation = "ট্রেন",     explanation = "The 'tr' cluster sounds like 'ট্র'.", exampleSentence = "The train is late.",           ipa = "/treɪn/",    definition = "a series of railway carriages",         bengaliMeaning = "ট্রেন",         syllableBreakdown = "train"),
+    Word(id = 10, word = "travel",   cluster = "tr",  englishPronunciation = "/ˈtrævəl/",  bengaliPronunciation = "ট্র্যাভেল", explanation = "The 'tr' cluster sounds like 'ট্র'.", exampleSentence = "She loves to travel.",         ipa = "/ˈtrævəl/",  definition = "to go from one place to another",       bengaliMeaning = "ভ্রমণ করা",     syllableBreakdown = "trav-el"),
+    Word(id = 11, word = "tree",     cluster = "tr",  englishPronunciation = "/triː/",     bengaliPronunciation = "ট্রি",      explanation = "The 'tr' cluster sounds like 'ট্র'.", exampleSentence = "The tree is very tall.",       ipa = "/triː/",     definition = "a tall plant with a wooden trunk",      bengaliMeaning = "গাছ",           syllableBreakdown = "tree"),
+    Word(id = 12, word = "truck",    cluster = "tr",  englishPronunciation = "/trʌk/",     bengaliPronunciation = "ট্রাক",     explanation = "The 'tr' cluster sounds like 'ট্র'.", exampleSentence = "The truck carries goods.",     ipa = "/trʌk/",     definition = "a large heavy road vehicle",            bengaliMeaning = "ট্রাক",         syllableBreakdown = "truck"),
+    Word(id = 13, word = "trophy",   cluster = "tr",  englishPronunciation = "/ˈtroʊfi/",  bengaliPronunciation = "ট্রোফি",    explanation = "The 'tr' cluster sounds like 'ট্র'.", exampleSentence = "She won the trophy.",          ipa = "/ˈtroʊfi/",  definition = "a prize awarded for winning a contest", bengaliMeaning = "ট্রফি / পুরস্কার", syllableBreakdown = "tro-phy"),
+
+    // ── dr ───────────────────────────────────────────────────────────────────
+    Word(id = 14, word = "drink",    cluster = "dr",  englishPronunciation = "/drɪŋk/",    bengaliPronunciation = "ড্রিংক",    explanation = "The 'dr' cluster sounds like 'ড্র্'.", exampleSentence = "Drink a glass of water.",     ipa = "/drɪŋk/",    definition = "a liquid to be consumed",               bengaliMeaning = "পান করা",       syllableBreakdown = "drink"),
+    Word(id = 15, word = "dream",    cluster = "dr",  englishPronunciation = "/driːm/",    bengaliPronunciation = "ড্রিম",     explanation = "The 'dr' cluster sounds like 'ড্র্'.", exampleSentence = "I had a strange dream.",      ipa = "/driːm/",    definition = "images seen during sleep",              bengaliMeaning = "স্বপ্ন",        syllableBreakdown = "dream"),
+    Word(id = 16, word = "drive",    cluster = "dr",  englishPronunciation = "/draɪv/",    bengaliPronunciation = "ড্রাইভ",    explanation = "The 'dr' cluster sounds like 'ড্র্'.", exampleSentence = "He can drive a car.",         ipa = "/draɪv/",    definition = "to operate a vehicle",                  bengaliMeaning = "গাড়ি চালানো",  syllableBreakdown = "drive"),
+    Word(id = 17, word = "drop",     cluster = "dr",  englishPronunciation = "/drɒp/",     bengaliPronunciation = "ড্রপ",      explanation = "The 'dr' cluster sounds like 'ড্র্'.", exampleSentence = "Don't drop the cup.",         ipa = "/drɒp/",     definition = "to let something fall",                 bengaliMeaning = "ফেলে দেওয়া",  syllableBreakdown = "drop"),
+    Word(id = 18, word = "draw",     cluster = "dr",  englishPronunciation = "/drɔː/",     bengaliPronunciation = "ড্র",       explanation = "The 'dr' cluster sounds like 'ড্র্'.", exampleSentence = "Draw a picture.",             ipa = "/drɔː/",     definition = "to make a picture with a pencil",       bengaliMeaning = "আঁকা",          syllableBreakdown = "draw"),
+
+    // ── gl ───────────────────────────────────────────────────────────────────
+    Word(id = 19, word = "glove",    cluster = "gl",  englishPronunciation = "/ɡlʌv/",     bengaliPronunciation = "গ্লাভ",     explanation = "The 'gl' cluster sounds like 'গ্ল্'.", exampleSentence = "She wore a warm glove.",      ipa = "/ɡlʌv/",     definition = "a covering for the hand",               bengaliMeaning = "দস্তানা",       syllableBreakdown = "glove"),
+    Word(id = 20, word = "glass",    cluster = "gl",  englishPronunciation = "/ɡlæs/",     bengaliPronunciation = "গ্লাস",     explanation = "The 'gl' cluster sounds like 'গ্ল্'.", exampleSentence = "Pour water in the glass.",    ipa = "/ɡlæs/",     definition = "a transparent material; a drinking vessel", bengaliMeaning = "গ্লাস",       syllableBreakdown = "glass"),
+    Word(id = 21, word = "glide",    cluster = "gl",  englishPronunciation = "/ɡlaɪd/",    bengaliPronunciation = "গ্লাইড",    explanation = "The 'gl' cluster sounds like 'গ্ল্'.", exampleSentence = "Eagles glide in the sky.",    ipa = "/ɡlaɪd/",    definition = "to move smoothly through the air",      bengaliMeaning = "ভেসে চলা",      syllableBreakdown = "glide"),
+    Word(id = 22, word = "glow",     cluster = "gl",  englishPronunciation = "/ɡloʊ/",     bengaliPronunciation = "গ্লো",      explanation = "The 'gl' cluster sounds like 'গ্ল্'.", exampleSentence = "Stars glow at night.",        ipa = "/ɡloʊ/",     definition = "to emit a steady light",                bengaliMeaning = "জ্বলজ্বল করা", syllableBreakdown = "glow"),
+    Word(id = 23, word = "glad",     cluster = "gl",  englishPronunciation = "/ɡlæd/",     bengaliPronunciation = "গ্ল্যাড",   explanation = "The 'gl' cluster sounds like 'গ্ল্'.", exampleSentence = "I am glad to see you.",       ipa = "/ɡlæd/",     definition = "feeling pleased",                       bengaliMeaning = "খুশি",          syllableBreakdown = "glad"),
+
+    // ── fl ───────────────────────────────────────────────────────────────────
+    Word(id = 24, word = "flame",    cluster = "fl",  englishPronunciation = "/fleɪm/",    bengaliPronunciation = "ফ্লেম",     explanation = "The 'fl' cluster sounds like 'ফ্ল্'.", exampleSentence = "The candle had a small flame.", ipa = "/fleɪm/",   definition = "a hot glowing body of fire",            bengaliMeaning = "আগুনের শিখা",  syllableBreakdown = "flame"),
+    Word(id = 25, word = "flower",   cluster = "fl",  englishPronunciation = "/ˈflaʊər/",  bengaliPronunciation = "ফ্লাওয়ার", explanation = "The 'fl' cluster sounds like 'ফ্ল্'.", exampleSentence = "The flower smells sweet.",     ipa = "/ˈflaʊər/",  definition = "the blossom of a plant",                bengaliMeaning = "ফুল",           syllableBreakdown = "flow-er"),
+    Word(id = 26, word = "fly",      cluster = "fl",  englishPronunciation = "/flaɪ/",     bengaliPronunciation = "ফ্লাই",     explanation = "The 'fl' cluster sounds like 'ফ্ল্'.", exampleSentence = "Birds can fly in the sky.",    ipa = "/flaɪ/",     definition = "to move through the air",               bengaliMeaning = "উড়া",           syllableBreakdown = "fly"),
+    Word(id = 27, word = "floor",    cluster = "fl",  englishPronunciation = "/flɔːr/",    bengaliPronunciation = "ফ্লোর",     explanation = "The 'fl' cluster sounds like 'ফ্ল্'.", exampleSentence = "Sweep the floor clean.",       ipa = "/flɔːr/",    definition = "the lower surface of a room",           bengaliMeaning = "মেঝে",          syllableBreakdown = "floor"),
+    Word(id = 28, word = "flag",     cluster = "fl",  englishPronunciation = "/flæɡ/",     bengaliPronunciation = "ফ্ল্যাগ",   explanation = "The 'fl' cluster sounds like 'ফ্ল্'.", exampleSentence = "Wave the national flag.",      ipa = "/flæɡ/",     definition = "a piece of cloth used as a symbol",     bengaliMeaning = "পতাকা",         syllableBreakdown = "flag"),
+
+    // ── br ───────────────────────────────────────────────────────────────────
+    Word(id = 29, word = "brick",    cluster = "br",  englishPronunciation = "/brɪk/",     bengaliPronunciation = "ব্রিক",     explanation = "The 'br' cluster sounds like 'ব্র্'.", exampleSentence = "The house is made of brick.",  ipa = "/brɪk/",     definition = "a block of baked clay used in building", bengaliMeaning = "ইট",           syllableBreakdown = "brick"),
+    Word(id = 30, word = "bread",    cluster = "br",  englishPronunciation = "/brɛd/",     bengaliPronunciation = "ব্রেড",     explanation = "The 'br' cluster sounds like 'ব্র্'.", exampleSentence = "I eat bread for breakfast.",   ipa = "/brɛd/",     definition = "a food made from baked dough",          bengaliMeaning = "রুটি",          syllableBreakdown = "bread"),
+    Word(id = 31, word = "bridge",   cluster = "br",  englishPronunciation = "/brɪdʒ/",    bengaliPronunciation = "ব্রিজ",     explanation = "The 'br' cluster sounds like 'ব্র্'.", exampleSentence = "We crossed the bridge.",       ipa = "/brɪdʒ/",    definition = "a structure built over a river",        bengaliMeaning = "সেতু",          syllableBreakdown = "bridge"),
+    Word(id = 32, word = "brave",    cluster = "br",  englishPronunciation = "/breɪv/",    bengaliPronunciation = "ব্রেভ",     explanation = "The 'br' cluster sounds like 'ব্র্'.", exampleSentence = "She was very brave.",          ipa = "/breɪv/",    definition = "showing courage; not afraid",           bengaliMeaning = "সাহসী",         syllableBreakdown = "brave"),
+    Word(id = 33, word = "brown",    cluster = "br",  englishPronunciation = "/braʊn/",    bengaliPronunciation = "ব্রাউন",    explanation = "The 'br' cluster sounds like 'ব্র্'.", exampleSentence = "The dog has brown fur.",       ipa = "/braʊn/",    definition = "a dark colour like wood or earth",      bengaliMeaning = "বাদামি রঙ",     syllableBreakdown = "brown"),
+
+    // ── cr ───────────────────────────────────────────────────────────────────
+    Word(id = 34, word = "crane",    cluster = "cr",  englishPronunciation = "/kreɪn/",    bengaliPronunciation = "ক্রেন",     explanation = "The 'cr' cluster sounds like 'ক্র্'.", exampleSentence = "A crane lifted the heavy load.", ipa = "/kreɪn/",   definition = "a machine that moves heavy objects",    bengaliMeaning = "ক্রেন",         syllableBreakdown = "crane"),
+    Word(id = 35, word = "crawl",    cluster = "cr",  englishPronunciation = "/krɔːl/",    bengaliPronunciation = "ক্রল",      explanation = "The 'cr' cluster sounds like 'ক্র্'.", exampleSentence = "The baby began to crawl.",     ipa = "/krɔːl/",    definition = "to move on hands and knees",            bengaliMeaning = "হামাগুড়ি দেওয়া", syllableBreakdown = "crawl"),
+    Word(id = 36, word = "crown",    cluster = "cr",  englishPronunciation = "/kraʊn/",    bengaliPronunciation = "ক্রাউন",    explanation = "The 'cr' cluster sounds like 'ক্র্'.", exampleSentence = "The king wore a golden crown.", ipa = "/kraʊn/",   definition = "a circular ornament worn on the head", bengaliMeaning = "মুকুট",         syllableBreakdown = "crown"),
+    Word(id = 37, word = "cry",      cluster = "cr",  englishPronunciation = "/kraɪ/",     bengaliPronunciation = "ক্রাই",     explanation = "The 'cr' cluster sounds like 'ক্র্'.", exampleSentence = "Don't cry, be happy.",         ipa = "/kraɪ/",     definition = "to shed tears",                         bengaliMeaning = "কাঁদা",         syllableBreakdown = "cry"),
+    Word(id = 38, word = "crop",     cluster = "cr",  englishPronunciation = "/krɒp/",     bengaliPronunciation = "ক্রপ",      explanation = "The 'cr' cluster sounds like 'ক্র্'.", exampleSentence = "Farmers grow their crops.",    ipa = "/krɒp/",     definition = "a plant grown on a farm",               bengaliMeaning = "ফসল",           syllableBreakdown = "crop"),
+
+    // ── gr ───────────────────────────────────────────────────────────────────
+    Word(id = 39, word = "grass",    cluster = "gr",  englishPronunciation = "/ɡræs/",     bengaliPronunciation = "গ্রাস",     explanation = "The 'gr' cluster sounds like 'গ্র্'.", exampleSentence = "The grass is green.",          ipa = "/ɡræs/",     definition = "a common green plant with narrow leaves", bengaliMeaning = "ঘাস",         syllableBreakdown = "grass"),
+    Word(id = 40, word = "green",    cluster = "gr",  englishPronunciation = "/ɡriːn/",    bengaliPronunciation = "গ্রিন",     explanation = "The 'gr' cluster sounds like 'গ্র্'.", exampleSentence = "The leaves are green.",        ipa = "/ɡriːn/",    definition = "the colour of grass",                   bengaliMeaning = "সবুজ",          syllableBreakdown = "green"),
+    Word(id = 41, word = "grow",     cluster = "gr",  englishPronunciation = "/ɡroʊ/",     bengaliPronunciation = "গ্রো",      explanation = "The 'gr' cluster sounds like 'গ্র্'.", exampleSentence = "Plants grow in sunlight.",     ipa = "/ɡroʊ/",     definition = "to increase in size",                   bengaliMeaning = "বড় হওয়া",      syllableBreakdown = "grow"),
+    Word(id = 42, word = "grape",    cluster = "gr",  englishPronunciation = "/ɡreɪp/",    bengaliPronunciation = "গ্রেপ",     explanation = "The 'gr' cluster sounds like 'গ্র্'.", exampleSentence = "I love eating grapes.",        ipa = "/ɡreɪp/",    definition = "a small fruit that grows in clusters",  bengaliMeaning = "আঙুর",          syllableBreakdown = "grape"),
+    Word(id = 43, word = "great",    cluster = "gr",  englishPronunciation = "/ɡreɪt/",    bengaliPronunciation = "গ্রেট",     explanation = "The 'gr' cluster sounds like 'গ্র্'.", exampleSentence = "She did a great job.",         ipa = "/ɡreɪt/",    definition = "of an extent or intensity much above normal", bengaliMeaning = "দারুণ / মহান", syllableBreakdown = "great"),
+
+    // ── pl ───────────────────────────────────────────────────────────────────
+    Word(id = 44, word = "plate",    cluster = "pl",  englishPronunciation = "/pleɪt/",    bengaliPronunciation = "প্লেট",     explanation = "The 'pl' cluster sounds like 'প্ল্'.", exampleSentence = "Put food on the plate.",       ipa = "/pleɪt/",    definition = "a flat dish for eating",                bengaliMeaning = "থালা",          syllableBreakdown = "plate"),
+    Word(id = 45, word = "play",     cluster = "pl",  englishPronunciation = "/pleɪ/",     bengaliPronunciation = "প্লে",      explanation = "The 'pl' cluster sounds like 'প্ল্'.", exampleSentence = "Children love to play.",       ipa = "/pleɪ/",     definition = "to engage in activity for fun",         bengaliMeaning = "খেলা করা",      syllableBreakdown = "play"),
+    Word(id = 46, word = "plant",    cluster = "pl",  englishPronunciation = "/plænt/",    bengaliPronunciation = "প্ল্যান্ট", explanation = "The 'pl' cluster sounds like 'প্ল্'.", exampleSentence = "Water the plant daily.",       ipa = "/plænt/",    definition = "a living organism like a tree or flower", bengaliMeaning = "গাছপালা",       syllableBreakdown = "plant"),
+    Word(id = 47, word = "place",    cluster = "pl",  englishPronunciation = "/pleɪs/",    bengaliPronunciation = "প্লেস",     explanation = "The 'pl' cluster sounds like 'প্ল্'.", exampleSentence = "This is a nice place.",        ipa = "/pleɪs/",    definition = "a particular position or area",         bengaliMeaning = "জায়গা",         syllableBreakdown = "place"),
+    Word(id = 48, word = "plan",     cluster = "pl",  englishPronunciation = "/plæn/",     bengaliPronunciation = "প্ল্যান",   explanation = "The 'pl' cluster sounds like 'প্ল্'.", exampleSentence = "What is your plan?",           ipa = "/plæn/",     definition = "a detailed proposal for doing something", bengaliMeaning = "পরিকল্পনা",    syllableBreakdown = "plan"),
+
+    // ── sl ───────────────────────────────────────────────────────────────────
+    Word(id = 49, word = "sleep",    cluster = "sl",  englishPronunciation = "/sliːp/",    bengaliPronunciation = "স্লিপ",     explanation = "The 'sl' cluster sounds like 'স্ল্'.", exampleSentence = "I need to sleep early.",       ipa = "/sliːp/",    definition = "a natural state of rest",               bengaliMeaning = "ঘুমানো",        syllableBreakdown = "sleep"),
+    Word(id = 50, word = "slide",    cluster = "sl",  englishPronunciation = "/slaɪd/",    bengaliPronunciation = "স্লাইড",    explanation = "The 'sl' cluster sounds like 'স্ল্'.", exampleSentence = "Kids love to slide.",          ipa = "/slaɪd/",    definition = "to move smoothly on a surface",         bengaliMeaning = "পিছলানো",       syllableBreakdown = "slide"),
+    Word(id = 51, word = "slow",     cluster = "sl",  englishPronunciation = "/sloʊ/",     bengaliPronunciation = "স্লো",      explanation = "The 'sl' cluster sounds like 'স্ল্'.", exampleSentence = "The turtle is very slow.",     ipa = "/sloʊ/",     definition = "not moving quickly",                    bengaliMeaning = "ধীর",           syllableBreakdown = "slow"),
+    Word(id = 52, word = "slim",     cluster = "sl",  englishPronunciation = "/slɪm/",     bengaliPronunciation = "স্লিম",     explanation = "The 'sl' cluster sounds like 'স্ল্'.", exampleSentence = "She has a slim figure.",       ipa = "/slɪm/",     definition = "thin; slender",                         bengaliMeaning = "পাতলা",         syllableBreakdown = "slim"),
+
+    // ── sw ───────────────────────────────────────────────────────────────────
+    Word(id = 53, word = "swim",     cluster = "sw",  englishPronunciation = "/swɪm/",     bengaliPronunciation = "সুইম",      explanation = "The 'sw' cluster sounds like 'সু'.", exampleSentence = "I love to swim.",              ipa = "/swɪm/",     definition = "to move through water",                 bengaliMeaning = "সাঁতার কাটা",  syllableBreakdown = "swim"),
+    Word(id = 54, word = "swing",    cluster = "sw",  englishPronunciation = "/swɪŋ/",     bengaliPronunciation = "সুইং",      explanation = "The 'sw' cluster sounds like 'সু'.", exampleSentence = "Children play on the swing.",  ipa = "/swɪŋ/",     definition = "to move back and forth",                bengaliMeaning = "দোলানো",        syllableBreakdown = "swing"),
+    Word(id = 55, word = "sweet",    cluster = "sw",  englishPronunciation = "/swiːt/",    bengaliPronunciation = "সুইট",      explanation = "The 'sw' cluster sounds like 'সু'.", exampleSentence = "Mangoes are very sweet.",      ipa = "/swiːt/",    definition = "having a pleasant sugary taste",        bengaliMeaning = "মিষ্টি",        syllableBreakdown = "sweet"),
+    Word(id = 56, word = "sweep",    cluster = "sw",  englishPronunciation = "/swiːp/",    bengaliPronunciation = "সুইপ",      explanation = "The 'sw' cluster sounds like 'সু'.", exampleSentence = "Sweep the floor clean.",       ipa = "/swiːp/",    definition = "to clean by brushing",                  bengaliMeaning = "ঝাড়ু দেওয়া",  syllableBreakdown = "sweep"),
+    Word(id = 57, word = "swift",    cluster = "sw",  englishPronunciation = "/swɪft/",    bengaliPronunciation = "সুইফট",     explanation = "The 'sw' cluster sounds like 'সু'.", exampleSentence = "A swift bird flew by.",        ipa = "/swɪft/",    definition = "happening quickly; moving fast",         bengaliMeaning = "দ্রুত",         syllableBreakdown = "swift"),
+
+    // ── th ───────────────────────────────────────────────────────────────────
+    Word(id = 58, word = "thumb",    cluster = "th",  englishPronunciation = "/θʌm/",      bengaliPronunciation = "থাম্ব",     explanation = "The 'th' cluster sounds like 'থ'.", exampleSentence = "He gave a thumbs up.",         ipa = "/θʌm/",      definition = "the short thick first digit of the hand", bengaliMeaning = "বুড়ো আঙুল",   syllableBreakdown = "thumb"),
+    Word(id = 59, word = "think",    cluster = "th",  englishPronunciation = "/θɪŋk/",     bengaliPronunciation = "থিংক",      explanation = "The 'th' cluster sounds like 'থ'.", exampleSentence = "Think before you speak.",      ipa = "/θɪŋk/",     definition = "to have an opinion or idea",            bengaliMeaning = "চিন্তা করা",   syllableBreakdown = "think"),
+    Word(id = 60, word = "throw",    cluster = "th",  englishPronunciation = "/θroʊ/",     bengaliPronunciation = "থ্রো",      explanation = "The 'th' cluster sounds like 'থ'.", exampleSentence = "Throw the ball to me.",        ipa = "/θroʊ/",     definition = "to propel something through the air",   bengaliMeaning = "ছোঁড়া",        syllableBreakdown = "throw"),
+    Word(id = 61, word = "thick",    cluster = "th",  englishPronunciation = "/θɪk/",      bengaliPronunciation = "থিক",       explanation = "The 'th' cluster sounds like 'থ'.", exampleSentence = "This book is very thick.",     ipa = "/θɪk/",      definition = "having great depth from one side to the other", bengaliMeaning = "মোটা",     syllableBreakdown = "thick"),
+    Word(id = 62, word = "three",    cluster = "th",  englishPronunciation = "/θriː/",     bengaliPronunciation = "থ্রি",      explanation = "The 'th' cluster sounds like 'থ'.", exampleSentence = "I have three cats.",           ipa = "/θriː/",     definition = "the number 3",                          bengaliMeaning = "তিন",           syllableBreakdown = "three"),
+
+    // ── ch ───────────────────────────────────────────────────────────────────
+    Word(id = 63, word = "chair",    cluster = "ch",  englishPronunciation = "/tʃɛər/",    bengaliPronunciation = "চেয়ার",    explanation = "The 'ch' cluster sounds like 'চ'.", exampleSentence = "Sit on the chair.",            ipa = "/tʃɛər/",    definition = "a seat with a back for one person",     bengaliMeaning = "চেয়ার",        syllableBreakdown = "chair"),
+    Word(id = 64, word = "chat",     cluster = "ch",  englishPronunciation = "/tʃæt/",     bengaliPronunciation = "চ্যাট",     explanation = "The 'ch' cluster sounds like 'চ'.", exampleSentence = "Let us chat for a while.",     ipa = "/tʃæt/",     definition = "to talk in a friendly informal way",    bengaliMeaning = "গল্প করা",      syllableBreakdown = "chat"),
+    Word(id = 65, word = "child",    cluster = "ch",  englishPronunciation = "/tʃaɪld/",   bengaliPronunciation = "চাইল্ড",    explanation = "The 'ch' cluster sounds like 'চ'.", exampleSentence = "Every child loves to play.",   ipa = "/tʃaɪld/",   definition = "a young human being",                   bengaliMeaning = "শিশু",          syllableBreakdown = "child"),
+    Word(id = 66, word = "choose",   cluster = "ch",  englishPronunciation = "/tʃuːz/",    bengaliPronunciation = "চুজ",       explanation = "The 'ch' cluster sounds like 'চ'.", exampleSentence = "Choose your favourite colour.", ipa = "/tʃuːz/",   definition = "to pick out or select",                 bengaliMeaning = "বেছে নেওয়া",   syllableBreakdown = "choose"),
+    Word(id = 67, word = "chest",    cluster = "ch",  englishPronunciation = "/tʃɛst/",    bengaliPronunciation = "চেস্ট",     explanation = "The 'ch' cluster sounds like 'চ'.", exampleSentence = "He has a strong chest.",       ipa = "/tʃɛst/",    definition = "the upper front part of the body",      bengaliMeaning = "বুক",           syllableBreakdown = "chest"),
+
+    // ── sh ───────────────────────────────────────────────────────────────────
+    Word(id = 68, word = "ship",     cluster = "sh",  englishPronunciation = "/ʃɪp/",      bengaliPronunciation = "শিপ",       explanation = "The 'sh' cluster sounds like 'শ'.", exampleSentence = "The ship sailed away.",        ipa = "/ʃɪp/",      definition = "a large boat for sea travel",           bengaliMeaning = "জাহাজ",         syllableBreakdown = "ship"),
+    Word(id = 69, word = "shoe",     cluster = "sh",  englishPronunciation = "/ʃuː/",      bengaliPronunciation = "শু",         explanation = "The 'sh' cluster sounds like 'শ'.", exampleSentence = "Put on your shoes.",           ipa = "/ʃuː/",      definition = "a covering worn on the foot",           bengaliMeaning = "জুতা",          syllableBreakdown = "shoe"),
+    Word(id = 70, word = "shine",    cluster = "sh",  englishPronunciation = "/ʃaɪn/",     bengaliPronunciation = "শাইন",      explanation = "The 'sh' cluster sounds like 'শ'.", exampleSentence = "The sun shines every day.",    ipa = "/ʃaɪn/",     definition = "to emit or reflect light",              bengaliMeaning = "চকচক করা",      syllableBreakdown = "shine"),
+    Word(id = 71, word = "shop",     cluster = "sh",  englishPronunciation = "/ʃɒp/",      bengaliPronunciation = "শপ",         explanation = "The 'sh' cluster sounds like 'শ'.", exampleSentence = "I went to the shop.",          ipa = "/ʃɒp/",      definition = "a place where goods are sold",          bengaliMeaning = "দোকান",         syllableBreakdown = "shop"),
+    Word(id = 72, word = "share",    cluster = "sh",  englishPronunciation = "/ʃɛər/",     bengaliPronunciation = "শেয়ার",     explanation = "The 'sh' cluster sounds like 'শ'.", exampleSentence = "Share your food with others.", ipa = "/ʃɛər/",     definition = "to give a part to others",              bengaliMeaning = "ভাগ করে নেওয়া", syllableBreakdown = "share"),
+
+    // ── ng ───────────────────────────────────────────────────────────────────
+    Word(id = 73, word = "sing",     cluster = "ng",  englishPronunciation = "/sɪŋ/",      bengaliPronunciation = "সিং",        explanation = "The 'ng' cluster sounds like 'ং'.", exampleSentence = "She loves to sing.",           ipa = "/sɪŋ/",      definition = "to make musical sounds with the voice", bengaliMeaning = "গান গাওয়া",    syllableBreakdown = "sing"),
+    Word(id = 74, word = "ring",     cluster = "ng",  englishPronunciation = "/rɪŋ/",      bengaliPronunciation = "রিং",        explanation = "The 'ng' cluster sounds like 'ং'.", exampleSentence = "The ring is beautiful.",       ipa = "/rɪŋ/",      definition = "a circular band worn on the finger",    bengaliMeaning = "আংটি",          syllableBreakdown = "ring"),
+    Word(id = 75, word = "king",     cluster = "ng",  englishPronunciation = "/kɪŋ/",      bengaliPronunciation = "কিং",        explanation = "The 'ng' cluster sounds like 'ং'.", exampleSentence = "The king ruled the land.",     ipa = "/kɪŋ/",      definition = "a male ruler of a kingdom",             bengaliMeaning = "রাজা",          syllableBreakdown = "king"),
+    Word(id = 76, word = "wing",     cluster = "ng",  englishPronunciation = "/wɪŋ/",      bengaliPronunciation = "উইং",        explanation = "The 'ng' cluster sounds like 'ং'.", exampleSentence = "Birds have two wings.",        ipa = "/wɪŋ/",      definition = "a limb used for flying",                bengaliMeaning = "ডানা",          syllableBreakdown = "wing"),
+    Word(id = 77, word = "song",     cluster = "ng",  englishPronunciation = "/sɒŋ/",      bengaliPronunciation = "সং",         explanation = "The 'ng' cluster sounds like 'ং'.", exampleSentence = "She sang a beautiful song.",   ipa = "/sɒŋ/",      definition = "a piece of music with words",           bengaliMeaning = "গান",           syllableBreakdown = "song")
 )
