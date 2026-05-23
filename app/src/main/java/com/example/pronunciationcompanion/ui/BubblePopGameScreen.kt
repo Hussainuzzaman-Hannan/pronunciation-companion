@@ -1,7 +1,6 @@
 package com.example.pronunciationcompanion.ui
 
 import android.speech.tts.TextToSpeech
-import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -21,11 +20,9 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.*
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.pronunciationcompanion.model.Word
 import kotlinx.coroutines.delay
@@ -74,7 +71,6 @@ private const val POP_DURATION_FRAMES = 18  // frames for pop animation
 @Composable
 fun BubblePopGameScreen(navController: NavController, words: List<Word>) {
     val context = LocalContext.current
-    val density = LocalDensity.current
     val scope = rememberCoroutineScope()
 
     // TTS
@@ -107,6 +103,7 @@ fun BubblePopGameScreen(navController: NavController, words: List<Word>) {
 
     // Bubbles
     var bubbles by remember { mutableStateOf(listOf<Bubble>()) }
+    val bubblesState = rememberUpdatedState(bubbles)
     var canvasWidth by remember { mutableStateOf(0f) }
     var canvasHeight by remember { mutableStateOf(0f) }
 
@@ -398,10 +395,14 @@ fun BubblePopGameScreen(navController: NavController, words: List<Word>) {
                 Canvas(
                     modifier = Modifier
                         .fillMaxSize()
-                        .pointerInput(bubbles) {
+                        .pointerInput(Unit) {
+                            canvasWidth = size.width.toFloat()
+                            canvasHeight = size.height.toFloat()
+                            if (!canvasReady && canvasWidth > 0 && canvasHeight > 0) {
+                                canvasReady = true
+                            }
                             detectTapGestures { tapOffset ->
-                                // Find tapped bubble (top-most / smallest radius first)
-                                val hit = bubbles
+                                val hit = bubblesState.value
                                     .filter { it.state == BubbleState.ALIVE }
                                     .firstOrNull { b ->
                                         val dx = tapOffset.x - b.x
@@ -415,7 +416,6 @@ fun BubblePopGameScreen(navController: NavController, words: List<Word>) {
                     if (size.width > 0 && size.height > 0) {
                         canvasWidth = size.width
                         canvasHeight = size.height
-                        if (!canvasReady) canvasReady = true
                     }
 
                     bubbles.forEach { bubble ->
