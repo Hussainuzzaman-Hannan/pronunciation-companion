@@ -97,6 +97,7 @@ object Routes {
     const val WORD_BUILDING_GAME_SCREEN = "word_building_game"
     const val TRACING_LETTERS_GAME_SCREEN = "tracing_letters_game"
     const val BUBBLE_POP_GAME_SCREEN = "bubble_pop_game"
+    const val WHITEBOARD_SCREEN = "whiteboard"
 }
 
 data class HomeItem(val title: String, val icon: ImageVector, val route: String, val color: Color)
@@ -108,38 +109,44 @@ fun MainScreen(
     navController: NavController,
     onWordSelected: (Word) -> Unit
 ) {
-    val homeItems = listOf(
-        HomeItem("Alphabet", Icons.Default.Abc, Routes.ALPHABET_SCREEN, Color(0xFF795548)), // Brown
-        HomeItem("Quizzes", Icons.Default.Quiz, Routes.QUIZZES_SCREEN, Color(0xFF2196F3)), // Blue
-        HomeItem("Practice by Cluster", Icons.Default.Book, Routes.PRACTICE_BY_CLUSTER_SCREEN, Color(0xFF9C27B0)), // Purple
-        HomeItem("Word List", Icons.AutoMirrored.Filled.List, Routes.WORD_LIST_SCREEN, Color(0xFF607D8B)), // Blue Grey
-        HomeItem("Games & Activities", Icons.Default.Extension, Routes.GAMES_SCREEN, Color(0xFF00BCD4)), // Cyan
-        HomeItem("Add New Word", Icons.Default.Add, Routes.ADD_INFO_SCREEN, Color(0xFF4CAF50)), // Green
-        HomeItem("View Progress", Icons.Default.Star, Routes.PROGRESS_SCREEN, Color(0xFFFF9800)), // Orange
-        HomeItem("Guidance for Parents", Icons.AutoMirrored.Filled.Help, Routes.PARENTS_GUIDE_SCREEN, Color(0xFF009688)), // Teal
-        HomeItem("Dictionary", Icons.Default.Book, Routes.DICTIONARY_SCREEN, Color(0xFF263238)) // Slate/Dark
+    val sections = listOf(
+        "Learning Zone" to listOf(
+            HomeItem("Alphabet", Icons.Default.Abc, Routes.ALPHABET_SCREEN, Color(0xFF795548)),
+            HomeItem("Quizzes", Icons.Default.Quiz, Routes.QUIZZES_SCREEN, Color(0xFF2196F3)),
+            HomeItem("Practice by Cluster", Icons.Default.Book, Routes.PRACTICE_BY_CLUSTER_SCREEN, Color(0xFF9C27B0)),
+            HomeItem("Word List", Icons.AutoMirrored.Filled.List, Routes.WORD_LIST_SCREEN, Color(0xFF607D8B))
+        ),
+        "Your Journey" to listOf(
+            HomeItem("Games & Activities", Icons.Default.Extension, Routes.GAMES_SCREEN, Color(0xFF00BCD4)),
+            HomeItem("Add New Word", Icons.Default.Add, Routes.ADD_INFO_SCREEN, Color(0xFF4CAF50)),
+            HomeItem("View Progress", Icons.Default.Star, Routes.PROGRESS_SCREEN, Color(0xFFFF9800))
+        ),
+        "Explore" to listOf(
+            HomeItem("Guidance for Parents", Icons.AutoMirrored.Filled.Help, Routes.PARENTS_GUIDE_SCREEN, Color(0xFF009688)),
+            HomeItem("Dictionary", Icons.Default.Book, Routes.DICTIONARY_SCREEN, Color(0xFF263238))
+        )
     )
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .statusBarsPadding() // Adjust for status bar
-            .padding(16.dp)
+            .statusBarsPadding()
+            .padding(horizontal = 12.dp, vertical = 8.dp)
     ) {
+        // App title card
         Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(bottom = 16.dp)
+                .padding(bottom = 8.dp)
                 .shadow(elevation = 8.dp, shape = RoundedCornerShape(16.dp), ambientColor = Color.Blue, spotColor = Color.Green),
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
         ) {
-            Column(
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
+                    .padding(vertical = 10.dp),
+                contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = stringResource(R.string.app_name),
@@ -149,79 +156,66 @@ fun MainScreen(
             }
         }
 
-        
-        HomeSection(
-            title = "Learning Zone",
-            items = homeItems.subList(0, 4),
-            navController = navController
-        )
+        // Sections
+        sections.forEachIndexed { index, (title, items) ->
+            if (index > 0) Spacer(modifier = Modifier.height(6.dp))
 
-        Spacer(modifier = Modifier.height(16.dp))
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(bottom = 4.dp, start = 4.dp)
+            )
 
-        HomeSection(
-            title = "Your Journey",
-            items = homeItems.subList(4, 7),
-            navController = navController
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        HomeSection(
-            title = "Explore",
-            items = homeItems.subList(7, 9),
-            navController = navController
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-
-    }
-}
-
-@Composable
-fun HomeSection(
-    title: String,
-    items: List<HomeItem>,
-    navController: NavController
-) {
-    Text(
-        text = title,
-        style = MaterialTheme.typography.headlineSmall,
-        modifier = Modifier.padding(bottom = 8.dp)
-    )
-    LazyVerticalGrid(
-        columns = GridCells.Fixed(2),
-        contentPadding = PaddingValues(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        items(items.size) {
-            index ->
-            val item = items[index]
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(120.dp)
-                    .clickable { navController.navigate(item.route) }
-                    .shadow(
-                        elevation = 12.dp,
-                        shape = RoundedCornerShape(16.dp),
-                        ambientColor = Color.Black.copy(alpha = 0.2f),
-                        spotColor = Color.Black.copy(alpha = 0.2f)
-                    ),
-                colors = CardDefaults.cardColors(containerColor = item.color)
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
+            val rows = items.chunked(2)
+            rows.forEachIndexed { rowIndex, rowItems ->
+                if (rowIndex > 0) Spacer(modifier = Modifier.height(6.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Icon(item.icon, contentDescription = item.title, modifier = Modifier.size(56.dp))
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(item.title, style = MaterialTheme.typography.bodyLarge, fontSize = 14.sp)
+                    rowItems.forEach { item ->
+                        Card(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(80.dp)
+                                .clickable { navController.navigate(item.route) }
+                                .shadow(
+                                    elevation = 6.dp,
+                                    shape = RoundedCornerShape(14.dp),
+                                    ambientColor = Color.Black.copy(alpha = 0.15f),
+                                    spotColor = Color.Black.copy(alpha = 0.15f)
+                                ),
+                            colors = CardDefaults.cardColors(containerColor = item.color),
+                            shape = RoundedCornerShape(14.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(horizontal = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Start
+                            ) {
+                                Icon(
+                                    item.icon,
+                                    contentDescription = item.title,
+                                    modifier = Modifier.size(28.dp),
+                                    tint = Color.White.copy(alpha = 0.9f)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    item.title,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    fontSize = 12.sp,
+                                    color = Color.White,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                            }
+                        }
+                    }
+                    if (rowItems.size == 1) {
+                        Spacer(modifier = Modifier.weight(1f))
+                    }
                 }
             }
         }

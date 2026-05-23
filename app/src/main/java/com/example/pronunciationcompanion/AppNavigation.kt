@@ -2,6 +2,7 @@ package com.example.pronunciationcompanion
 
 import com.example.pronunciationcompanion.ui.BubblePopGameScreen
 import com.example.pronunciationcompanion.ui.TracingLettersGameScreen
+import com.example.pronunciationcompanion.ui.WhiteboardScreen
 import android.util.Log
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -37,7 +38,7 @@ fun PronunciationCompanionApp() {
     val navController = rememberNavController()
     val context = LocalContext.current
     val application = context.applicationContext as MyApplication
-    
+
     var progress by remember { mutableStateOf(Progress()) }
 
     val appViewModel: WordViewModel = viewModel(factory = AppViewModelProvider.Factory)
@@ -97,7 +98,7 @@ fun PronunciationCompanionApp() {
                     }
                 )
             }
-    
+
             composable(Routes.PROGRESS_SCREEN) {
                 ProgressScreen(progress = progress, navController = navController)
             }
@@ -114,7 +115,7 @@ fun PronunciationCompanionApp() {
                 route = Routes.ADD_INFO_SCREEN,
                 arguments = listOf(navArgument("word") { type = androidx.navigation.NavType.StringType; nullable = true })
             ) {
-                backStackEntry ->
+                    backStackEntry ->
                 val word = backStackEntry.arguments?.getString("word")
                 AddInfoScreen(navController = navController, word = word)
             }
@@ -125,7 +126,7 @@ fun PronunciationCompanionApp() {
                 route = Routes.CLUSTER_PRACTICE_SCREEN,
                 arguments = listOf(navArgument("cluster") { type = androidx.navigation.NavType.StringType })
             ) {
-                backStackEntry ->
+                    backStackEntry ->
                 val cluster = backStackEntry.arguments?.getString("cluster")
                 if (cluster != null) {
                     ClusterPracticeScreen(cluster = cluster, navController = navController)
@@ -138,7 +139,7 @@ fun PronunciationCompanionApp() {
                 route = Routes.CLUSTER_QUIZ_SCREEN,
                 arguments = listOf(navArgument("cluster") { type = androidx.navigation.NavType.StringType })
             ) {
-                backStackEntry ->
+                    backStackEntry ->
                 val cluster = backStackEntry.arguments?.getString("cluster")
                 if (cluster != null) {
                     ClusterQuizScreen(cluster = cluster, navController = navController, onQuizComplete = {
@@ -169,6 +170,9 @@ fun PronunciationCompanionApp() {
             }
             composable(Routes.BUBBLE_POP_GAME_SCREEN) {
                 BubblePopGameScreen(navController = navController, words = words)
+            }
+            composable(Routes.WHITEBOARD_SCREEN) {
+                WhiteboardScreen(navController = navController)
             }
         }
     }

@@ -28,7 +28,8 @@ fun GamesScreen(navController: NavController) {
         HomeItem("Matching Game", Icons.Default.Shuffle, Routes.MATCHING_GAME_SCREEN, Color(0xFFE91E63)), // Pink
         HomeItem("Word Building", Icons.Default.Create, Routes.WORD_BUILDING_GAME_SCREEN, Color(0xFF9C27B0)), // Purple
         HomeItem("Tracing Letters", Icons.Default.Draw, Routes.TRACING_LETTERS_GAME_SCREEN, Color(0xFF673AB7)), // Deep Purple
-        HomeItem("Bubble Pop", Icons.Default.BubbleChart, Routes.BUBBLE_POP_GAME_SCREEN, Color(0xFF3F51B5)) // Indigo
+        HomeItem("Bubble Pop", Icons.Default.BubbleChart, Routes.BUBBLE_POP_GAME_SCREEN, Color(0xFF3F51B5)), // Indigo
+        HomeItem("Whiteboard", Icons.Default.Edit, Routes.WHITEBOARD_SCREEN, Color(0xFF00897B)) // Teal
     )
 
     Column(
