@@ -1,225 +1,375 @@
 package com.example.pronunciationcompanion.ui
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.pronunciationcompanion.model.Word
 
-import com.example.pronunciationcompanion.ui.DraggableItem
-import com.example.pronunciationcompanion.ui.DropTarget
-import com.example.pronunciationcompanion.ui.Rect
+// ── Letter tile state ─────────────────────────────────────────────────────────
 
+data class LetterTile(
+    val id: Int,
+    val letter: String,
+    val placedAtSlot: Int? = null   // null = still in tray
+)
 
+// ── Screen ────────────────────────────────────────────────────────────────────
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WordBuildingGameScreen(navController: NavController, words: List<Word>) {
-    var currentWord by remember { mutableStateOf<Word?>(null) }
-    var draggableItems by remember { mutableStateOf<List<DraggableItem>>(emptyList()) }
-    var dropTargets by remember { mutableStateOf<List<DropTarget>>(emptyList()) }
-    var gameStarted by remember { mutableStateOf(false) }
-    var feedbackMessage by remember { mutableStateOf("") }
 
-    fun setupNewGame() {
-        val word = words.randomOrNull() // Select a random word
+    val validWords = remember(words) {
+        words.filter { !it.word.isNullOrBlank() }
+    }
+
+    var currentWord  by remember { mutableStateOf<Word?>(null) }
+    var tiles        by remember { mutableStateOf(listOf<LetterTile>()) }
+    var feedbackMsg  by remember { mutableStateOf("") }
+    var isCorrect    by remember { mutableStateOf<Boolean?>(null) }
+    var score        by remember { mutableStateOf(0) }
+    var roundCount   by remember { mutableStateOf(0) }
+
+    // selectedTileId: the tile the user tapped in the tray (waiting to be placed)
+    var selectedTileId by remember { mutableStateOf<Int?>(null) }
+
+    fun startNewRound() {
+        val word = validWords.randomOrNull() ?: return
         currentWord = word
-        if (word != null) {
-            val shuffledLetters = word.word!!.toCharArray().toList().shuffled()
-            draggableItems = shuffledLetters.mapIndexed { index, char ->
-                DraggableItem(id = index, text = char.toString())
-            }
-            dropTargets = List(word.word!!.length) { index ->
-                DropTarget(id = index, expectedText = word.word!![index].toString())
-            }
-            feedbackMessage = ""
-            gameStarted = true
-        }
+        val letters = word.word!!.toList().shuffled()
+        tiles = letters.mapIndexed { i, ch -> LetterTile(id = i, letter = ch.toString()) }
+        feedbackMsg  = ""
+        isCorrect    = null
+        selectedTileId = null
+        roundCount++
     }
 
-    LaunchedEffect(words) {
-        if (words.isNotEmpty() && !gameStarted) {
-            setupNewGame()
-        }
+    LaunchedEffect(validWords) {
+        if (validWords.isNotEmpty()) startNewRound()
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .statusBarsPadding()
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(
-            text = "Word Building Game",
-            style = MaterialTheme.typography.headlineMedium,
-            modifier = Modifier.padding(bottom = 16.dp)
-        )
+    // Derived: which slots are filled
+    val wordLength = currentWord?.word?.length ?: 0
+    val slotContents: List<LetterTile?> = List(wordLength) { slot ->
+        tiles.firstOrNull { it.placedAtSlot == slot }
+    }
+    val trayTiles = tiles.filter { it.placedAtSlot == null }
 
-        if (currentWord == null) {
-            Text("Loading game...", style = MaterialTheme.typography.bodyLarge)
-            Spacer(modifier = Modifier.height(16.dp))
-            Button(onClick = { navController.popBackStack() }) {
-                Text("Go Back")
+    // ── Interaction logic ─────────────────────────────────────────────────────
+
+    fun onTrayTileTapped(tile: LetterTile) {
+        if (isCorrect == true) return
+        // Toggle selection
+        selectedTileId = if (selectedTileId == tile.id) null else tile.id
+    }
+
+    fun onSlotTapped(slotIndex: Int) {
+        if (isCorrect == true) return
+        val occupant = slotContents[slotIndex]
+
+        if (occupant != null) {
+            // Slot occupied → remove letter back to tray
+            tiles = tiles.map {
+                if (it.id == occupant.id) it.copy(placedAtSlot = null) else it
+            }
+            // If we had a tile selected, now place it here instead
+            selectedTileId?.let { selId ->
+                tiles = tiles.map {
+                    if (it.id == selId) it.copy(placedAtSlot = slotIndex) else it
+                }
+                selectedTileId = null
             }
         } else {
-            // Display the target word length as empty slots
+            // Slot empty → place selected tile here (if any)
+            selectedTileId?.let { selId ->
+                tiles = tiles.map {
+                    if (it.id == selId) it.copy(placedAtSlot = slotIndex) else it
+                }
+                selectedTileId = null
+            }
+        }
+    }
+
+    fun checkWord() {
+        val built = (0 until wordLength)
+            .mapNotNull { slot -> slotContents[slot]?.letter }
+            .joinToString("")
+        val target = currentWord?.word ?: return
+
+        if (built.equals(target, ignoreCase = true)) {
+            feedbackMsg = "✅ Correct! Well done!"
+            isCorrect   = true
+            score++
+        } else {
+            feedbackMsg = "❌ Not quite! Try again."
+            isCorrect   = false
+        }
+    }
+
+    // ── UI ────────────────────────────────────────────────────────────────────
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Word Building") },
+                navigationIcon = {
+                    IconButton(onClick = { navController.popBackStack() }) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
+                    }
+                }
+            )
+        }
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+
+            if (validWords.isEmpty()) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text("No words available.", style = MaterialTheme.typography.bodyLarge)
+                }
+                return@Column
+            }
+
+            // ── Stats ─────────────────────────────────────────────────────────
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 16.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly,
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly
+            ) {
+                StatChipWB("Score", "$score")
+                StatChipWB("Round", "$roundCount")
+            }
+
+            // ── Hint ──────────────────────────────────────────────────────────
+            currentWord?.let { w ->
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer
+                    )
+                ) {
+                    Column(
+                        Modifier.fillMaxWidth().padding(14.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            "Meaning: ${w.bengaliMeaning ?: w.definition ?: ""}",
+                            style = MaterialTheme.typography.bodyMedium,
+                            textAlign = TextAlign.Center
+                        )
+                        if (!w.exampleSentence.isNullOrBlank()) {
+                            Text(
+                                "\"${w.exampleSentence}\"",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f),
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.padding(top = 4.dp)
+                            )
+                        }
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(4.dp))
+
+            // ── Target slots ──────────────────────────────────────────────────
+            Text(
+                "Build the word:",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                dropTargets.forEachIndexed { index, target ->
+                repeat(wordLength) { slotIndex ->
+                    val occupant = slotContents[slotIndex]
+                    val slotColor by animateColorAsState(
+                        targetValue = when {
+                            isCorrect == true  -> Color(0xFF4CAF50).copy(alpha = 0.35f)
+                            occupant != null   -> MaterialTheme.colorScheme.primaryContainer
+                            else               -> Color.LightGray.copy(alpha = 0.4f)
+                        },
+                        animationSpec = tween(300),
+                        label = "slotColor$slotIndex"
+                    )
                     Box(
                         modifier = Modifier
-                            .size(50.dp)
-                            .border(2.dp, Color.Gray, RoundedCornerShape(8.dp))
-                            .background(if (target.isOccupied) Color.Green.copy(alpha = 0.3f) else Color.LightGray.copy(alpha = 0.3f), RoundedCornerShape(8.dp))
-                            .onGloballyPositioned {
-                                val position = it.positionInWindow()
-                                val size = it.size
-                                dropTargets = dropTargets.toMutableList().apply {
-                                    this[index] = target.copy(
-                                        bounds = Rect(
-                                            topLeft = position,
-                                            bottomRight = Offset(position.x + size.width, position.y + size.height)
-                                        )
-                                    )
-                                }
-                            },
+                            .size(48.dp)
+                            .background(slotColor, RoundedCornerShape(8.dp))
+                            .border(
+                                width = if (occupant != null) 2.dp else 1.5.dp,
+                                color = if (occupant != null)
+                                    MaterialTheme.colorScheme.primary
+                                else Color.Gray,
+                                shape = RoundedCornerShape(8.dp)
+                            )
+                            .clickable(enabled = isCorrect != true) { onSlotTapped(slotIndex) },
                         contentAlignment = Alignment.Center
                     ) {
-                        if (target.isOccupied && target.occupiedBy != null) {
-                            Text(text = target.occupiedBy!!.text, fontSize = 24.sp)
+                        if (occupant != null) {
+                            Text(
+                                occupant.letter.uppercase(),
+                                fontSize = 22.sp,
+                                fontWeight = FontWeight.Bold
+                            )
                         }
                     }
                 }
             }
 
-            // Draggable letters
+            // ── Tray of letter tiles ──────────────────────────────────────────
+            Text(
+                if (selectedTileId == null) "Tap a letter, then tap a slot"
+                else "Now tap a slot to place it",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 16.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-                verticalAlignment = Alignment.CenterVertically
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.wrapContentWidth()
             ) {
-                draggableItems.forEachIndexed { index, item ->
-                    if (!item.isDropped) {
-                        var offsetX by remember { mutableStateOf(item.currentOffset.x) }
-                        var offsetY by remember { mutableStateOf(item.currentOffset.y) }
-
-                        Card(
-                            modifier = Modifier
-                                .offset(offsetX.dp, offsetY.dp)
-                                .shadow(elevation = 4.dp, shape = RoundedCornerShape(8.dp))
-                                .pointerInput(Unit) {
-                                    detectDragGesturesAfterLongPress(
-                                        onDragStart = { offset ->
-                                            offsetX = offset.x
-                                            offsetY = offset.y
-                                        },
-                                        onDrag = { change, dragAmount ->
-                                            change.consume()
-                                            offsetX += dragAmount.x
-                                            offsetY += dragAmount.y
-                                        },
-                                        onDragEnd = {
-                                            val currentPosition = Offset(offsetX, offsetY)
-                                            var droppedIntoTarget = false
-                                            dropTargets.forEachIndexed { targetIndex, target ->
-                                                if (target.bounds.contains(currentPosition) && !target.isOccupied) {
-                                                    droppedIntoTarget = true
-                                                    dropTargets = dropTargets.toMutableList().apply {
-                                                        this[targetIndex] = target.copy(isOccupied = true, occupiedBy = item)
-                                                    }
-                                                    draggableItems = draggableItems.toMutableList().apply {
-                                                        this[index] = item.copy(isDropped = true)
-                                                    }
-                                                    // Reset offset for the dropped item
-                                                    offsetX = 0f
-                                                    offsetY = 0f
-                                                    return@forEachIndexed // Exit loop once dropped
-                                                }
-                                            }
-                                            if (!droppedIntoTarget) {
-                                                // If not dropped into a target, reset position
-                                                offsetX = 0f
-                                                offsetY = 0f
-                                            }
-                                        }
-                                    )
-                                },
-                            shape = RoundedCornerShape(8.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(50.dp)
-                                    .padding(8.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(text = item.text, fontSize = 24.sp)
-                            }
-                        }
+                tiles.forEach { tile ->
+                    if (tile.placedAtSlot != null) return@forEach
+                    val isSelected = selectedTileId == tile.id
+                    val tileColor by animateColorAsState(
+                        targetValue = if (isSelected)
+                            MaterialTheme.colorScheme.tertiary.copy(alpha = 0.5f)
+                        else
+                            MaterialTheme.colorScheme.primaryContainer,
+                        animationSpec = tween(200),
+                        label = "tileColor${tile.id}"
+                    )
+                    Box(
+                        modifier = Modifier
+                            .size(48.dp)
+                            .background(tileColor, RoundedCornerShape(8.dp))
+                            .border(
+                                width = if (isSelected) 2.5.dp else 1.dp,
+                                color = if (isSelected)
+                                    MaterialTheme.colorScheme.tertiary
+                                else MaterialTheme.colorScheme.outline,
+                                shape = RoundedCornerShape(8.dp)
+                            )
+                            .clickable(enabled = isCorrect != true) { onTrayTileTapped(tile) },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            tile.letter.uppercase(),
+                            fontSize = 22.sp,
+                            fontWeight = FontWeight.Bold
+                        )
                     }
                 }
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Button(onClick = {
-                val builtWord = dropTargets.filter { it.isOccupied && it.occupiedBy != null }
-                    .sortedBy { it.id } // Ensure letters are in order of drop target position
-                    .joinToString("") { it.occupiedBy!!.text }
-
-                if (builtWord.equals(currentWord!!.word, ignoreCase = true)) {
-                    feedbackMessage = "Correct!"
-                } else {
-                    feedbackMessage = "Incorrect. Try again!"
+                // Placed tiles show as dim placeholders
+                tiles.filter { it.placedAtSlot != null }.forEach { _ ->
+                    Box(
+                        modifier = Modifier
+                            .size(48.dp)
+                            .background(Color.Gray.copy(alpha = 0.12f), RoundedCornerShape(8.dp))
+                            .border(1.dp, Color.Gray.copy(alpha = 0.3f), RoundedCornerShape(8.dp))
+                    )
                 }
-            }, enabled = dropTargets.all { it.isOccupied }) {
-                Text("Check Word")
             }
 
-            if (feedbackMessage.isNotEmpty()) {
+            // ── Feedback ──────────────────────────────────────────────────────
+            if (feedbackMsg.isNotEmpty()) {
                 Text(
-                    text = feedbackMessage,
+                    feedbackMsg,
                     style = MaterialTheme.typography.bodyLarge,
-                    color = if (feedbackMessage == "Correct!") Color.Green else Color.Red,
-                    modifier = Modifier.padding(top = 8.dp)
+                    fontWeight = FontWeight.Bold,
+                    color = if (isCorrect == true) Color(0xFF2E7D32) else Color(0xFFC62828)
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            // ── Buttons ───────────────────────────────────────────────────────
+            Column(
+                Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                // Check Word button — only when all slots filled and not yet correct
+                if (isCorrect != true) {
+                    Button(
+                        onClick = { checkWord() },
+                        enabled = slotContents.all { it != null },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Text("Check Word ✔", fontSize = 16.sp)
+                    }
+                    // Clear all slots
+                    OutlinedButton(
+                        onClick = {
+                            tiles = tiles.map { it.copy(placedAtSlot = null) }
+                            selectedTileId = null
+                            feedbackMsg = ""
+                            isCorrect = null
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Text("Clear Slots", fontSize = 16.sp)
+                    }
+                } else {
+                    Button(
+                        onClick = { startNewRound() },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Text("Next Word ➜", fontSize = 16.sp)
+                    }
+                }
+            }
+        }
+    }
+}
 
-            Button(onClick = { setupNewGame() }) {
-                Text("Play Again")
-            }
-            Spacer(modifier = Modifier.height(8.dp))
-            Button(onClick = { navController.popBackStack() }) {
-                Text("Go Back to Games")
-            }
+@Composable
+private fun StatChipWB(label: String, value: String) {
+    Card(
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.secondaryContainer
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                value,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 20.sp,
+                color = MaterialTheme.colorScheme.onSecondaryContainer
+            )
+            Text(
+                label,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f)
+            )
         }
     }
 }
